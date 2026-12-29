@@ -7,8 +7,8 @@
 *{box-sizing:border-box;margin:0}body{background:var(--ink);color:var(--iv);font:300 .95rem/1.8 Montserrat,sans-serif;letter-spacing:.05em}
 body::after{content:"";position:fixed;inset:0;z-index:1001;pointer-events:none;opacity:.09;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 #stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
-section{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:clamp(14px,6vw,88px);padding:calc(24px + env(safe-area-inset-top)) 7vw calc(24px + env(safe-area-inset-bottom));background:var(--ink);border-top:1px solid #d4af3788;isolation:isolate}
-section::before{content:"";position:absolute;inset:-30%;z-index:-1;background:radial-gradient(circle at 32% 38%,#9e1b3288,transparent 36%),radial-gradient(circle at 72% 68%,#6b0f1acc,transparent 40%);animation:drift 16s ease-in-out infinite alternate}
+section{position:absolute;inset:0;overflow:hidden;will-change:transform;contain:strict}.w{position:absolute;inset:0;overflow:hidden;will-change:transform;display:flex;align-items:center;justify-content:center;gap:clamp(14px,6vw,88px);padding:calc(24px + env(safe-area-inset-top)) 7vw calc(24px + env(safe-area-inset-bottom));background:var(--ink);isolation:isolate}section{border-top:1px solid #d4af3788}
+.w::before{content:"";position:absolute;inset:-30%;z-index:-1;background:radial-gradient(circle at 32% 38%,#9e1b3288,transparent 36%),radial-gradient(circle at 72% 68%,#6b0f1acc,transparent 40%);animation:drift 16s ease-in-out infinite alternate}
 @keyframes drift{to{transform:translate3d(9%,-6%,0) scale(1.08)}}
 h1,h2{font:italic 500 clamp(2.1rem,5.4vw,4.5rem)/1.05 'Cormorant Garamond',serif;letter-spacing:0}
 .s{display:block;font:400 1.35em/1.15 'Pinyon Script',cursive;padding:0 .15em;background:linear-gradient(100deg,var(--g) 30%,#fffbe6 50%,var(--g) 70%) 0/250%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
@@ -26,10 +26,10 @@ img{width:100%;height:100%;object-fit:cover;display:block}
 .rose.tl{left:-4vw;top:-4vw}.rose.br{right:-4vw;bottom:-4vw}
 .rose g{transform:rotate(calc(var(--r) - (1 - var(--b,0))*110deg)) scale(calc(var(--s)*(.2 + .8*var(--b,0))))}
 .pair{display:flex;gap:16px}.pair .ph{height:min(54svh,58vw)}.pair .ph+.ph{margin-top:8svh}
-.col{flex-direction:column;text-align:center}
+.col>.w{flex-direction:column;text-align:center}
 .three{display:flex;gap:clamp(14px,3vw,36px);width:100%;justify-content:center}.three>div{flex:1;max-width:230px;font:italic 500 1.2rem/1.35 'Cormorant Garamond',serif}.three .ph{height:auto;width:100%;margin-bottom:14px}
 .cue{margin:18px auto 0;width:1px;height:62px;background:linear-gradient(#0000,var(--g),#0000) 0 0/100% 62px;animation:cue 2s linear infinite}@keyframes cue{to{background-position:0 62px}}
-#helix{perspective:1100px}#helix header{position:absolute;top:calc(14px + env(safe-area-inset-top));z-index:200;text-align:center;text-shadow:0 2px 20px #000}
+#helix>.w{perspective:1100px}#helix header{position:absolute;top:calc(14px + env(safe-area-inset-top));z-index:200;text-align:center;text-shadow:0 2px 20px #000}
 .card{position:absolute;left:50%;top:53%;width:min(56vw,300px,39svh);aspect-ratio:3/4;margin:0;translate:-50% -50%;border-radius:10px;overflow:hidden;border:1px solid var(--g);outline:1px solid #f3e5ab88;outline-offset:5px;backface-visibility:hidden;box-shadow:0 24px 50px #000b}
 .card::after{content:"";position:absolute;inset:0;background:linear-gradient(125deg,#fff3 0,#fff0 32%,#0000 65%,#0a060899)}
 button{font:500 .8rem Montserrat,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:var(--l);background:linear-gradient(var(--c),var(--v));border:1px solid var(--g);outline:1px solid #d4af3766;outline-offset:4px;border-radius:99px;padding:18px 40px;cursor:pointer;box-shadow:0 0 36px #9e1b3299;transition:transform .3s}
@@ -43,8 +43,11 @@ button:hover{transform:scale(1.05)}button:focus-visible{outline:3px solid var(--
 #fx{position:fixed;inset:0;width:100%;height:100%;z-index:1000;pointer-events:none}
 .pop{position:absolute;left:50%;top:45%;width:110px;--b:1;opacity:1;animation:pop 3s cubic-bezier(.15,.7,.3,1) forwards;z-index:3}
 @keyframes pop{from{transform:translate3d(-50%,-50%,0) scale(.1)}to{transform:translate3d(calc(var(--x) - 50%),calc(var(--y) - 50%),0) scale(var(--z)) rotate3d(.4,.6,1,300deg);opacity:0}}
-@media(max-width:760px){section{flex-direction:column;text-align:center}.ph{height:min(48svh,108vw)}.pair .ph{height:auto;width:40vw}.three{flex-direction:column;gap:16px}.three>div{display:flex;align-items:center;gap:18px;text-align:left;max-width:none;font-size:1.05rem}.three .ph{width:auto;height:17svh;margin:0}.rose{opacity:calc(var(--b,0)*.8)}}
+@media(max-width:760px){.w{flex-direction:column;text-align:center}.ph{height:min(48svh,108vw)}.pair .ph{height:auto;width:40vw}.three{flex-direction:column;gap:16px}.three>div{display:flex;align-items:center;gap:18px;text-align:left;max-width:none;font-size:1.05rem}.three .ph{width:auto;height:17svh;margin:0}.rose{opacity:calc(var(--b,0)*.8)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}#fx,.pop{display:none}}
+.rose{transition:opacity .8s}.rose g{transition:transform 1.3s cubic-bezier(.2,.7,.2,1)}.vine .st{transition:stroke-dashoffset 1.8s ease}.vine .lf{transition:opacity .8s 1s}
+.bloom{--b:1}.card{will-change:transform,opacity}.card .dof{position:absolute;inset:0;filter:blur(5px);opacity:0}
+@media(max-width:760px),(pointer:coarse){body::after{display:none}.w::before{animation:none}.s{animation:none}.card{box-shadow:none}.tilt{transition:none;transform:none}.in{box-shadow:0 14px 28px #000a}}
 </style></head><body>
 <div id="env" role="dialog" aria-label="A sealed letter"><p class="k">A private letter</p><div class="letter"><div class="flap"></div><button id="seal" aria-label="Open the letter">♥</button></div><p>Tap the seal to open</p></div>
 <main id="track"><div id="stage">
@@ -68,16 +71,21 @@ A('.ph').forEach(p=>{const i=p.innerHTML;p.innerHTML=`<div class="tilt"><div cla
 const S=A('section'),C=A('.card'),T=$('#track'),E=$('#env'),Y=$('#yes');
 S.forEach(s=>s.insertAdjacentHTML('beforeend',rose('rose tl')+rose('rose br')));
 const hold=[.5,.7,3.6,.9,.7,.6],start=[];let sum=0;hold.forEach(h=>{start.push(sum);sum+=h+1});sum-=1;
-const clamp=v=>Math.max(0,Math.min(1,v)),ease=v=>v*v*(3-2*v);let cur=0,px=0,py=0,born=0;
+const clamp=v=>Math.max(0,Math.min(1,v));let cur=0,px=0,py=0,born=0,vh=1,vw=0,last=0,dirty=true;
+const touch=matchMedia('(pointer:coarse),(max-width:760px)').matches;
+const W=S.map(s=>{const w=document.createElement('div');w.className='w';w.append(...s.childNodes);s.append(w);return w});
+if(!touch&&!still)C.forEach(c=>{const d=c.firstElementChild.cloneNode();d.className='dof';d.alt='';c.append(d)});
+document.querySelectorAll('img').forEach(i=>i.decode&&i.decode().catch(()=>{}));
 T.inert=Y.inert=true;document.body.style.overflow='hidden';
-$('#seal').onclick=()=>{E.classList.add('open');E.inert=true;T.inert=false;document.body.style.overflow='';born=performance.now()};
-addEventListener('pointermove',e=>{px=e.clientX/innerWidth-.5;py=e.clientY/innerHeight-.5},{passive:true});
-const size=()=>{T.style.height=(sum+1)*$('#stage').offsetHeight+'px';X.width=innerWidth;X.height=innerHeight};
-const X=$('#fx'),g=X.getContext('2d');size();addEventListener('resize',size);
+$('#seal').onclick=()=>{E.classList.add('open');E.inert=true;T.inert=false;document.body.style.overflow='';born=performance.now();dirty=true};
+if(!touch)addEventListener('pointermove',e=>{px=e.clientX/innerWidth-.5;py=e.clientY/innerHeight-.5;dirty=true},{passive:true});
+const X=$('#fx'),g=X.getContext('2d');
+function size(){if(innerWidth===vw&&$('#stage').offsetHeight===vh)return;vw=innerWidth;vh=$('#stage').offsetHeight;T.style.height=(sum+1)*vh+'px';X.width=vw;X.height=Math.max(innerHeight,screen.height*(touch?1:0));X.style.height=X.height+'px';dirty=true}
+size();addEventListener('resize',size);
 const dots=[2,6,14].map(b=>{const c=document.createElement('canvas');c.width=c.height=48;const q=c.getContext('2d'),r=q.createRadialGradient(24,24,0,24,24,b+8);r.addColorStop(0,'#f3e5ab');r.addColorStop(.4,'#d4af3799');r.addColorStop(1,'#d4af3700');q.fillStyle=r;q.fillRect(0,0,48,48);return c});
 const leaf=new Path2D(petal);
 const make=(k,x,y,vx,vy,life)=>({k,x,y,vx,vy,life,a:rnd(0,7),z:rnd(.4,1),b:dots[rnd(0,3)|0]});
-let parts=still?[]:Array.from({length:innerWidth<760?22:40},(_,i)=>make(i<5?'petal':'ember',rnd(0,innerWidth),rnd(0,innerHeight),rnd(-.2,.2),i<5?rnd(.4,.9):rnd(-.4,-.1),Infinity));
+let parts=still?[]:Array.from({length:touch?12:36},(_,i)=>make(i<(touch?2:5)?'petal':'ember',rnd(0,innerWidth),rnd(0,innerHeight),rnd(-.2,.2),i<(touch?2:5)?rnd(.4,.9):rnd(-.4,-.1),Infinity));
 function fx(){g.clearRect(0,0,X.width,X.height);
  parts=parts.filter(p=>--p.life>0);
  for(const p of parts){p.x+=p.vx+Math.sin(p.a+=.02)*.3;p.y+=p.vy;
@@ -87,18 +95,21 @@ function fx(){g.clearRect(0,0,X.width,X.height);
   else{g.rotate(p.a);g.scale(p.z*.45,p.z*.45*Math.cos(p.a*2));g.fillStyle=p.k=='conf'?'#f3e5ab':'#9e1b32';p.k=='conf'?g.fillRect(-7,-12,14,24):g.fill(leaf)}
   g.restore()}}
 function frame(t){
- const vh=$('#stage').offsetHeight,goal=Math.max(0,Math.min(sum,scrollY/vh));cur+=(goal-cur)*(still?1:.1);
- const intro=born?clamp((t-born)/2200):0;
- const wp=S.map((s,i)=>i?ease(clamp(cur-start[i]+1)):1);
- S.forEach((s,i)=>{s.style.clipPath=still?'none':`inset(${(1-wp[i])*100}% 0 0 0)`;if(still)s.style.opacity=wp[i];
-  const off=wp[i]<=0||wp[i+1]>=1;s.style.visibility=off?'hidden':'visible';s.inert=wp[i]<.9||wp[i+1]>.1;if(off)return;
-  s.style.setProperty('--b',still?1:ease(i?clamp((wp[i]-.4)/.6):intro).toFixed(3));
-  if(!still){s.style.setProperty('--ry',(px*10+Math.sin(cur*2)*3).toFixed(2)+'deg');s.style.setProperty('--rx',(-py*8+(1-wp[i])*12).toFixed(2)+'deg')}});
- const pos=clamp((cur-start[2])/hold[2])*(C.length-1),R=Math.min(innerWidth*.42,420);
- if(wp[2]>0&&wp[3]<1)C.forEach((c,i)=>{const d=i-pos,a=still?0:d*55,r=a*Math.PI/180;
-  c.style.transform=`translate3d(${Math.sin(r)*R}px,${d*vh*.16}px,${(Math.cos(r)-1)*R}px) rotateY(${a}deg)`;
-  c.style.filter=`blur(${Math.min(5,Math.round(Math.abs(d)*4)/2)}px)`;
-  c.style.opacity=clamp(1-Math.abs(d)*(still?1:.25));c.style.zIndex=100-Math.round(Math.abs(d)*10)});
+ const dt=Math.min(50,t-last||16);last=t;
+ const goal=Math.max(0,Math.min(sum,scrollY/vh)),moving=Math.abs(goal-cur)>.0004;
+ if(moving||dirty){dirty=false;
+  cur=still||!moving?goal:cur+(goal-cur)*(1-Math.exp(-dt/(touch?55:90)));
+  const wp=S.map((s,i)=>i?clamp(cur-start[i]+1):1);
+  let top=0;wp.forEach((v,i)=>{if(v>0)top=i});
+  S.forEach((s,i)=>{const off=i>top+1||wp[i+1]>=1;s.style.visibility=off?'hidden':'visible';s.inert=wp[i]<.9||wp[i+1]>.1;
+   const y=still?0:(1-wp[i])*100;s.style.transform=`translate3d(0,${y}%,0)`;W[i].style.transform=`translate3d(0,${-y}%,0)`;if(still)s.style.opacity=wp[i];
+   s.classList.toggle('bloom',!off&&(still||(i?wp[i]>.55:born>0)));
+   if(!off&&!touch&&!still){s.style.setProperty('--ry',(px*10).toFixed(2)+'deg');s.style.setProperty('--rx',(-py*8+(1-wp[i])*10).toFixed(2)+'deg')}});
+  const pos=clamp((cur-start[2])/hold[2])*(C.length-1),R=Math.min(vw*.42,420);
+  if(wp[2]>0&&wp[3]<1)C.forEach((c,i)=>{const d=i-pos,a=still?0:d*55,r=a*Math.PI/180,n=Math.abs(d);
+   c.style.transform=`translate3d(${Math.sin(r)*R}px,${d*vh*.16}px,${(Math.cos(r)-1)*R}px) rotateY(${a}deg)`;
+   c.style.opacity=clamp(1-n*(still?1:.25));c.style.zIndex=100-Math.round(n*10);
+   const f=c.querySelector('.dof');if(f)f.style.opacity=clamp(n)})}
  fx();requestAnimationFrame(frame)}
 requestAnimationFrame(frame);
 $('#ask').onclick=()=>{Y.inert=false;Y.classList.add('on');T.inert=true;$('#back').focus({preventScroll:true});if(still)return;
